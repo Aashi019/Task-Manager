@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskManager | Minimal Productivity</title>
+    <!-- Google Fonts: Inter for a clean, professional look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i data-lucide="check-square"></i>
+                    <h1>TaskManager</h1>
+                </div>
+                <p class="tagline">Organize your workflow with elegance.</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Add Task Section -->
+            <section class="add-task-section">
+                <form id="task-form" class="task-form">
+                    <div class="input-container">
+                        <input type="text" id="task-input" placeholder="Create a new task..." required autocomplete="off">
+                        <button type="submit" id="add-btn" class="btn-primary">
+                            <i data-lucide="plus"></i>
+                            <span>Add Task</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Controls: Search & Filters -->
+            <section class="controls">
+                <div class="search-wrapper">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search your tasks...">
+                </div>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="pending">Pending</button>
+                    <button class="filter-tab" data-filter="completed">Completed</button>
+                </div>
+            </section>
+
+            <!-- Task List -->
+            <section class="list-container">
+                <div class="list-header">
+                    <h2>Your Tasks</h2>
+                    <span id="task-count" class="count-badge">0</span>
+                </div>
+                <ul id="task-list" class="task-list">
+                    <!-- Tasks will be injected here -->
+                </ul>
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">
+                        <i data-lucide="layout-list"></i>
+                    </div>
+                    <h3>No tasks yet</h3>
+                    <p>Start your day by adding a new task above.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Designed by Aashika &bull; 2024</p>
+        </footer>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Task</h3>
+                <button id="close-modal-x" class="btn-icon-only"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <label for="edit-input">Task Description</label>
+                <input type="text" id="edit-input">
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-edit" class="btn-ghost">Cancel</button>
+                <button id="save-edit" class="btn-primary">Update Task</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons( );
+    </script>
+</body>
+</html>
